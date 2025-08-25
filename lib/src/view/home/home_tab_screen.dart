@@ -49,6 +49,7 @@ import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/misc.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/platform_alert_dialog.dart';
+import 'package:lichess_mobile/src/widgets/connectivity_aware_refresh_indicator.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class HomeTabScreen extends ConsumerStatefulWidget {
@@ -259,11 +260,11 @@ class _HomeScreenState extends ConsumerState<HomeTabScreen> {
               drawer: const AccountDrawer(),
               body: widget.editModeEnabled
                   ? content
-                  : RefreshIndicator.adaptive(
+                  : ConnectivityAwareRefreshIndicator(
                       edgeOffset: Theme.of(context).platform == TargetPlatform.iOS
                           ? MediaQuery.paddingOf(context).top + kToolbarHeight
                           : 0.0,
-                      key: _refreshKey,
+                      refreshKey: _refreshKey,
                       onRefresh: () => _refreshData(isOnline: status.isOnline),
                       child: content,
                     ),
